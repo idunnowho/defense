@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Defense
+Comment=Security and performance dashboard
+Exec=/usr/local/bin/defense
+Icon=defense
+Terminal=false
+Categories=System;Security;Monitor;
+StartupWMClass=defense

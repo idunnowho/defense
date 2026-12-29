@@ -1,0 +1,39 @@
+[Unit]
+Description=Defense monitoring agent
+After=systemd-journald.service
+
+[Service]
+ExecStart=/usr/local/bin/defense agent
+Restart=always
+RestartSec=5
+# The dashboard reads /run/defense through this group.
+Group=@GROUP@
+RuntimeDirectory=defense
+RuntimeDirectoryMode=0750
+StateDirectory=defense
+StateDirectoryMode=0700
+UMask=0027
+Nice=10
+
+# Read-only access to the system: it can look at everything and change nothing
+# outside its own two directories.
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH CAP_SYS_PTRACE
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectControlGroups=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectClock=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target
